@@ -1,0 +1,98 @@
+/* YouTube 日英同時通訳 - Overlay Styles */
+
+#yt-bilingual-overlay {
+  background: rgba(15, 15, 15, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  margin: 8px 0;
+  font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', 'Yu Gothic', sans-serif;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 100%;
+}
+
+.yt-bilingual-header {
+  background: linear-gradient(135deg, #cc0000, #ff0000);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.yt-bilingual-title {
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.yt-bilingual-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.yt-bilingual-close:hover {
+  color: white;
+}
+
+.yt-bilingual-content {
+  padding: 10px 12px;
+}
+
+.yt-bilingual-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.yt-bilingual-row:last-child {
+  border-bottom: none;
+}
+
+.yt-bilingual-lang-badge {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 3px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  letter-spacing: 0.5px;
+}
+
+.yt-bilingual-lang-badge.ja {
+  background: #e53935;
+  color: white;
+}
+
+.yt-bilingual-lang-badge.en {
+  background: #1e88e5;
+  color: white;
+}
+
+.yt-bilingual-text {
+  color: #f0f0f0;
+  font-size: 14px;
+  line-height: 1.5;
+  flex: 1;
+  word-break: break-word;
+}
+
+.yt-bilingual-status {
+  padding: 4px 12px 6px;
+  font-size: 11px;
+  color: #888;
+  text-align: right;
+}
+
+.yt-bilingual-status.error {
+  color: #f44336;
+}

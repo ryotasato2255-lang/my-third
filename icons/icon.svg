@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Background -->
+  <rect width="128" height="128" rx="20" fill="#ff0000"/>
+  <!-- Play button -->
+  <polygon points="44,32 44,96 96,64" fill="white" opacity="0.9"/>
+  <!-- JA label -->
+  <rect x="8" y="88" width="30" height="14" rx="3" fill="#e53935"/>
+  <text x="23" y="99" font-family="Arial" font-size="8" font-weight="bold" fill="white" text-anchor="middle">JA</text>
+  <!-- EN label -->
+  <rect x="42" y="88" width="30" height="14" rx="3" fill="#1e88e5"/>
+  <text x="57" y="99" font-family="Arial" font-size="8" font-weight="bold" fill="white" text-anchor="middle">EN</text>
+</svg>
