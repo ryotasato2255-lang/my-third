@@ -1,98 +1,272 @@
-/* YouTube 日英同時通訳 - Overlay Styles */
-
-#yt-bilingual-overlay {
-  background: rgba(15, 15, 15, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  margin: 8px 0;
-  font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', 'Yu Gothic', sans-serif;
-  overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-  width: 100%;
-  max-width: 100%;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.yt-bilingual-header {
-  background: linear-gradient(135deg, #cc0000, #ff0000);
-  padding: 8px 12px;
+body {
+  width: 320px;
+  font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
+  background: #f8f5f0;
+  color: #2c2c2c;
+}
+
+/* ─── Header ─── */
+.header {
+  background: linear-gradient(135deg, #1a6b3c, #2d9e5f);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-icon {
+  font-size: 26px;
+}
+
+.header-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.header-subtitle {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2px;
+}
+
+/* ─── Main content ─── */
+.content {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ─── Info rows ─── */
+.info-section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e0ddd8;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.info-label {
+  color: #888;
+  min-width: 60px;
+}
+
+.info-value {
+  font-weight: 600;
+  color: #1a6b3c;
+}
+
+/* ─── Toggle row ─── */
+.toggle-section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-.yt-bilingual-title {
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-}
-
-.yt-bilingual-close {
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 14px;
-  cursor: pointer;
-  padding: 0 4px;
-  line-height: 1;
-  transition: color 0.2s;
-}
-
-.yt-bilingual-close:hover {
-  color: white;
-}
-
-.yt-bilingual-content {
+  background: #fff;
+  border-radius: 8px;
   padding: 10px 12px;
+  border: 1px solid #e0ddd8;
 }
 
-.yt-bilingual-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+.toggle-label {
+  font-size: 13px;
+  font-weight: 500;
 }
 
-.yt-bilingual-row:last-child {
-  border-bottom: none;
-}
-
-.yt-bilingual-lang-badge {
-  font-size: 10px;
-  font-weight: bold;
-  padding: 3px 7px;
-  border-radius: 4px;
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
   flex-shrink: 0;
-  margin-top: 1px;
-  letter-spacing: 0.5px;
 }
 
-.yt-bilingual-lang-badge.ja {
-  background: #e53935;
-  color: white;
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
-.yt-bilingual-lang-badge.en {
-  background: #1e88e5;
-  color: white;
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #ccc;
+  border-radius: 24px;
+  transition: 0.25s;
 }
 
-.yt-bilingual-text {
-  color: #f0f0f0;
-  font-size: 14px;
-  line-height: 1.5;
-  flex: 1;
-  word-break: break-word;
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.25s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
-.yt-bilingual-status {
-  padding: 4px 12px 6px;
+input:checked + .toggle-slider {
+  background: #1a6b3c;
+}
+
+input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* ─── Site selection ─── */
+.sites-section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e0ddd8;
+}
+
+.section-title {
   font-size: 11px;
   color: #888;
-  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
 }
 
-.yt-bilingual-status.error {
-  color: #f44336;
+.site-item {
+  margin-bottom: 6px;
+}
+
+.site-item:last-child {
+  margin-bottom: 0;
+}
+
+.site-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.site-label input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #1a6b3c;
+  cursor: pointer;
+}
+
+.site-name {
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.site-name.suumo {
+  background: #e8f5e9;
+  color: #1a6b3c;
+}
+
+.site-name.homes {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.site-name.athome {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+/* ─── Rent range ─── */
+.rent-section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e0ddd8;
+}
+
+.rent-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rent-input {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #333;
+  background: #fafafa;
+}
+
+.rent-sep {
+  font-size: 12px;
+  color: #888;
+}
+
+.rent-unit {
+  font-size: 11px;
+  color: #888;
+}
+
+/* ─── Search button ─── */
+.search-btn {
+  width: 100%;
+  background: #1a6b3c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.search-btn:hover {
+  background: #145530;
+}
+
+.search-btn:active {
+  transform: scale(0.98);
+}
+
+.search-btn:disabled {
+  background: #aaa;
+  cursor: default;
+}
+
+/* ─── Note ─── */
+.note {
+  font-size: 10px;
+  color: #999;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ─── Footer ─── */
+.footer {
+  border-top: 1px solid #e0ddd8;
+  padding: 8px 16px;
+  font-size: 10px;
+  color: #bbb;
+  text-align: center;
+  background: #f8f5f0;
 }

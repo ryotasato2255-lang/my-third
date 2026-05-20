@@ -3,270 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YouTube 日英同時通訳</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      width: 300px;
-      font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif;
-      background: #0f0f0f;
-      color: #e5e5e5;
-    }
-
-    .header {
-      background: linear-gradient(135deg, #ff0000, #cc0000);
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .header-icon {
-      font-size: 24px;
-    }
-
-    .header-title {
-      font-size: 14px;
-      font-weight: bold;
-      color: white;
-    }
-
-    .header-subtitle {
-      font-size: 11px;
-      color: rgba(255,255,255,0.8);
-      margin-top: 2px;
-    }
-
-    .content {
-      padding: 16px;
-    }
-
-    .toggle-section {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #1a1a1a;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .toggle-label {
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .toggle-switch {
-      position: relative;
-      width: 44px;
-      height: 24px;
-    }
-
-    .toggle-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .toggle-slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: #444;
-      border-radius: 24px;
-      transition: 0.3s;
-    }
-
-    .toggle-slider:before {
-      content: '';
-      position: absolute;
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background: white;
-      border-radius: 50%;
-      transition: 0.3s;
-    }
-
-    input:checked + .toggle-slider {
-      background: #ff0000;
-    }
-
-    input:checked + .toggle-slider:before {
-      transform: translateX(20px);
-    }
-
-    .status-section {
-      background: #1a1a1a;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .status-title {
-      font-size: 11px;
-      color: #aaa;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-
-    .status-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .status-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .lang-badge {
-      font-size: 10px;
-      font-weight: bold;
-      padding: 2px 6px;
-      border-radius: 4px;
-      min-width: 30px;
-      text-align: center;
-    }
-
-    .lang-badge.ja {
-      background: #e53935;
-      color: white;
-    }
-
-    .lang-badge.en {
-      background: #1e88e5;
-      color: white;
-    }
-
-    .status-indicator {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #444;
-    }
-
-    .dot.active {
-      background: #4caf50;
-    }
-
-    .dot.inactive {
-      background: #f44336;
-    }
-
-    .reload-btn {
-      width: 100%;
-      background: #272727;
-      color: #e5e5e5;
-      border: 1px solid #333;
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.2s;
-      margin-bottom: 12px;
-    }
-
-    .reload-btn:hover {
-      background: #333;
-    }
-
-    .not-youtube-msg {
-      text-align: center;
-      padding: 20px;
-      color: #888;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .not-youtube-icon {
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-
-    .footer {
-      border-top: 1px solid #1a1a1a;
-      padding: 8px 16px;
-      font-size: 11px;
-      color: #555;
-      text-align: center;
-    }
-  </style>
+  <title>元麻布 賃貸戸建て検索</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
   <div class="header">
-    <div class="header-icon">🎬</div>
+    <div class="header-icon">🏠</div>
     <div>
-      <div class="header-title">YouTube 日英同時通訳</div>
-      <div class="header-subtitle">Bilingual Caption Display</div>
+      <div class="header-title">元麻布 賃貸戸建て検索</div>
+      <div class="header-subtitle">港区元麻布 一戸建て賃貸 一括検索</div>
     </div>
   </div>
 
-  <div class="content" id="main-content">
-    <div id="youtube-controls" style="display:none;">
-      <div class="toggle-section">
-        <span class="toggle-label">字幕同時表示</span>
-        <label class="toggle-switch">
-          <input type="checkbox" id="toggle-enabled" checked>
-          <span class="toggle-slider"></span>
+  <div class="content">
+
+    <!-- 検索条件（固定） -->
+    <div class="info-section">
+      <div class="info-row">
+        <span class="info-label">エリア</span>
+        <span class="info-value">港区 元麻布</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">物件種別</span>
+        <span class="info-value">一戸建て（戸建て賃貸）</span>
+      </div>
+    </div>
+
+    <!-- 家賃範囲 -->
+    <div class="rent-section">
+      <div class="section-title">家賃（万円）</div>
+      <div class="rent-row">
+        <input type="number" class="rent-input" id="rent-min" placeholder="下限なし" min="0" step="1">
+        <span class="rent-sep">〜</span>
+        <input type="number" class="rent-input" id="rent-max" placeholder="上限なし" min="0" step="1">
+        <span class="rent-unit">万円</span>
+      </div>
+    </div>
+
+    <!-- 制約済を含む -->
+    <div class="toggle-section">
+      <span class="toggle-label">制約済物件を含む</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="include-contracted" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- 検索サイト選択 -->
+    <div class="sites-section">
+      <div class="section-title">検索サイト</div>
+      <div class="site-item">
+        <label class="site-label">
+          <input type="checkbox" class="site-check" value="suumo" checked>
+          <span class="site-name suumo">SUUMO</span>
+          <span style="font-size:11px; color:#888;">suumo.jp</span>
         </label>
       </div>
-
-      <div class="status-section">
-        <div class="status-title">字幕ステータス</div>
-        <div class="status-row">
-          <span class="lang-badge ja">JA</span>
-          <div class="status-indicator">
-            <div class="dot" id="ja-dot"></div>
-            <span id="ja-status">確認中...</span>
-          </div>
-        </div>
-        <div class="status-row">
-          <span class="lang-badge en">EN</span>
-          <div class="status-indicator">
-            <div class="dot" id="en-dot"></div>
-            <span id="en-status">Checking...</span>
-          </div>
-        </div>
+      <div class="site-item">
+        <label class="site-label">
+          <input type="checkbox" class="site-check" value="homes" checked>
+          <span class="site-name homes">HOMES</span>
+          <span style="font-size:11px; color:#888;">homes.co.jp</span>
+        </label>
       </div>
-
-      <button class="reload-btn" id="reload-btn">🔄 字幕を再読み込み</button>
-    </div>
-
-    <div id="not-youtube" style="display:none;">
-      <div class="not-youtube-msg">
-        <div class="not-youtube-icon">📺</div>
-        <div>YouTubeの動画ページ<br>(<code>youtube.com/watch</code>)<br>で使用できます</div>
+      <div class="site-item">
+        <label class="site-label">
+          <input type="checkbox" class="site-check" value="athome" checked>
+          <span class="site-name athome">athome</span>
+          <span style="font-size:11px; color:#888;">athome.co.jp</span>
+        </label>
       </div>
     </div>
 
-    <div id="loading-msg">
-      <div class="not-youtube-msg">
-        <div class="not-youtube-icon">⏳</div>
-        <div>読み込み中...</div>
-      </div>
+    <!-- 検索ボタン -->
+    <button class="search-btn" id="search-btn">🔍 検索する</button>
+
+    <div class="note" id="contracted-note">
+      ※ 制約済物件は各サイトの成約情報ページを別タブで開きます
     </div>
+
   </div>
 
-  <div class="footer">YouTube Bilingual Captions v1.0.0</div>
+  <div class="footer">元麻布 賃貸戸建て検索 v1.0.0</div>
 
   <script src="popup.js"></script>
 </body>

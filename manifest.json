@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "YouTube 日英同時通訳",
+  "name": "元麻布 賃貸戸建て検索",
   "version": "1.0.0",
-  "description": "YouTubeの動画で日本語と英語の字幕を同時表示します",
+  "description": "港区元麻布の戸建て賃貸物件を制約済を含めてSUUMO・HOMES・athomeで一括検索",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -14,13 +14,16 @@
       "16": "icons/icon16.png",
       "48": "icons/icon48.png"
     },
-    "default_title": "YouTube 日英同時通訳"
+    "default_title": "元麻布 賃貸戸建て検索"
   },
   "content_scripts": [
     {
-      "matches": ["*://www.youtube.com/watch*"],
+      "matches": [
+        "*://suumo.jp/*",
+        "*://www.homes.co.jp/*",
+        "*://www.athome.co.jp/*"
+      ],
       "js": ["content.js"],
-      "css": ["styles.css"],
       "run_at": "document_idle"
     }
   ],
@@ -29,10 +32,12 @@
   },
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "tabs"
   ],
   "host_permissions": [
-    "*://www.youtube.com/*",
-    "*://video.google.com/*"
+    "*://suumo.jp/*",
+    "*://www.homes.co.jp/*",
+    "*://www.athome.co.jp/*"
   ]
 }
